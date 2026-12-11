@@ -105,10 +105,11 @@ if let pod_archive_path = ProcessInfo.processInfo.environment["ORT_POD_LOCAL_PAT
     // targets are link-only, so nothing gets embedded.
     //
     // Fork tag 1.28.1 only drops the extensions product (see above). It ships the
-    // same ORT 1.28.0 binary, so it keeps pointing at the asset of the 1.28.0 release.
+    // same ORT 1.28.0 binary. a1knowhow fork: the zip is the byte-identical asset from
+    // masicai release 1.28.0, copied to this repository's 1.28.1 release.
     package.targets.append(
        Target.binaryTarget(name: "onnxruntime",
-                           url: "https://github.com/masicai/onnxruntime-swift-package-manager/releases/download/1.28.0/onnxruntime-libs-1.28.0.zip",
+                           url: "https://github.com/a1knowhow/onnxruntime-swift-package-manager/releases/download/1.28.1/onnxruntime-libs-1.28.0.zip",
                            // SwiftPM (SHA256) checksum of the release asset; recompute with
                            // `swift package compute-checksum <zip>` if the asset is regenerated.
                            checksum: "7e031979787f2da0f3ff45d18431db93c4443033020b210413b287a855870c3c")
